@@ -8,6 +8,26 @@
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+
     {% block content %}{% endblock %}
+
+    <!-- Bouton retour en haut -->
+    <button id="btn-top" style="
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #1a3c2e;
+        color: #ffffff;
+        border: none;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    ">↑</button>
+
+    <script src="/assets/js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+{% extends 'base.twig.html' %}
+
+{% block title %}Nouvelle Tâche — TaskManager{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="logo-icon">✓</div>
+            <span class="logo-text">Task<span class="logo-accent">Manager</span></span>
+        </div>
+        <div class="navbar-user">
+            <a href="/" class="btn-logout">← Retour</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="form-card">
+
+            <h1 class="page-title">Nouvelle Tâche</h1>
+
+            {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            <form action="/?uri=task-create" method="POST">
+
+                <div class="form-group">
+                    <label for="title">Titre *</label>
+                    <input type="text" id="title" name="title"
+                           placeholder="Titre de la tâche" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description"
+                              placeholder="Description de la tâche..."
+                              rows="4"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category_id">Catégorie *</label>
+                        <select id="category_id" name="category_id" required>
+                            <option value="">-- Choisir --</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priorité *</label>
+                        <select id="priority" name="priority" required>
+                            <option value="low">Basse</option>
+                            <option value="medium" selected>Moyenne</option>
+                            <option value="high">Haute</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="due_date">Date d'échéance</label>
+                    <input type="date" id="due_date" name="due_date">
+                </div>
+
+                <div class="form-actions">
+                    <a href="/" class="btn-cancel">Annuler</a>
+                    <button type="submit" class="btn-primary">Créer la tâche</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,11 +1,134 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ title }}</title>
-</head>
-<body>
-    <h1>{{ message }}</h1>
-    <p>Architecture MVC + Twig fonctionne ✅</p>
-</body>
-</html>
+{% extends 'base.twig.html' %}
+
+{% block title %}Mes Tâches — TaskManager{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="logo-icon">✓</div>
+            <span class="logo-text">Task<span class="logo-accent">Manager</span></span>
+        </div>
+        <div class="navbar-user">
+            <span class="user-name">Bonjour, {{ user_name }} !</span>
+            <a href="/?uri=logout" class="btn-logout">Déconnexion</a>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="main-content">
+
+        <!-- En-tête -->
+        <div class="page-header">
+            <h1 class="page-title">Mes Tâches</h1>
+            <a href="/?uri=task-create" class="btn-primary">+ Nouvelle tâche</a>
+        </div>
+
+        <!-- Message succès/erreur -->
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <!-- Statistiques -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-number">{{ tasks|length }}</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">
+                    {{ tasks|filter(t => t.status == 'todo')|length }}
+                </div>
+                <div class="stat-label">À faire</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">
+                    {{ tasks|filter(t => t.status == 'in_progress')|length }}
+                </div>
+                <div class="stat-label">En cours</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">
+                    {{ tasks|filter(t => t.status == 'done')|length }}
+                </div>
+                <div class="stat-label">Terminées</div>
+            </div>
+        </div>
+
+        <!-- Liste des tâches -->
+        {% if tasks is empty %}
+        <div class="empty-state">
+            <p>Aucune tâche pour le moment.</p>
+            <a href="/?uri=task-create" class="btn-primary">Créer ma première tâche</a>
+        </div>
+        {% else %}
+        <div class="tasks-list">
+            {% for task in tasks %}
+            <div class="task-card task-{{ task.status }}">
+
+                <div class="task-left">
+                    <span class="task-priority priority-{{ task.priority }}">
+                        {{ task.priority == 'high' ? 'Haute' : (task.priority == 'medium' ? 'Moyenne' : 'Basse') }}
+                    </span>
+                    <h3 class="task-title">{{ task.title }}</h3>
+                    {% if task.description %}
+                    <p class="task-desc">{{ task.description }}</p>
+                    {% endif %}
+                    <div class="task-meta">
+                        {% if task.category_name %}
+                        <span class="task-category">{{ task.category_name }}</span>
+                        {% endif %}
+                        {% if task.due_date %}
+                        <span class="task-date">📅 {{ task.due_date }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="task-right">
+                    <span class="task-status status-{{ task.status }}">
+                        {{ task.status == 'todo' ? 'À faire' : (task.status == 'in_progress' ? 'En cours' : 'Terminée') }}
+                    </span>
+                    <div class="task-actions">
+                        <a href="/?uri=task-edit&id={{ task.id }}" class="btn-edit">Modifier</a>
+                        <a href="/?uri=task-delete&id={{ task.id }}"
+                           class="btn-delete"
+                           onclick="return confirm('Supprimer cette tâche ?')">
+                           Supprimer
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+        <div class="pagination">
+            {% if current_page > 1 %}
+            <a href="/?page={{ current_page - 1 }}" class="page-btn">← Précédent</a>
+            {% endif %}
+
+            {% for i in 1..total_pages %}
+            <a href="/?page={{ i }}"
+               class="page-btn {{ i == current_page ? 'page-active' : '' }}">
+               {{ i }}
+            </a>
+            {% endfor %}
+
+            {% if current_page < total_pages %}
+            <a href="/?page={{ current_page + 1 }}" class="page-btn">Suivant →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

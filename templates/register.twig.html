@@ -1,0 +1,101 @@
+{% extends 'base.twig.html' %}
+
+{% block title %}Inscription — TaskManager{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-logo">
+                <div class="logo-icon">✓</div>
+                <span class="logo-text">Task<span class="logo-accent">Manager</span></span>
+            </div>
+            <h1 class="auth-title">Créer un compte</h1>
+            <p class="auth-subtitle">Rejoignez-nous et gérez vos tâches facilement</p>
+        </div>
+
+        <div class="auth-body">
+
+            {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            {% if success %}
+            <div class="alert alert-success">{{ success }}</div>
+            {% endif %}
+
+            <form action="/?uri=register" method="POST">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first_name">Prénom</label>
+                        <input
+                            type="text"
+                            id="first_name"
+                            name="first_name"
+                            placeholder="Jean"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">Nom</label>
+                        <input
+                            type="text"
+                            id="last_name"
+                            name="last_name"
+                            placeholder="Dupont"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adresse email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="votre@email.com"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimum 8 caractères"
+                        minlength="8"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirmer le mot de passe</label>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="••••••••"
+                        required>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Créer mon compte →
+                </button>
+
+                <p class="terms">
+                    En vous inscrivant, vous acceptez nos
+                    <a href="/?uri=mentions-legales" class="link">Mentions légales</a>
+                </p>
+
+            </form>
+
+            <p class="auth-footer">
+                Déjà un compte ?
+                <a href="/?uri=login" class="link-bold">Se connecter</a>
+            </p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
